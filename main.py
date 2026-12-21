@@ -1,20 +1,16 @@
-import kagglehub
-import os
-import pandas as pd
+from data_loader import DataLoader
+from exploration import DataExplorer
 
 
+def main():
+    # Step 1: load the data
+    loader = DataLoader()
+    train_df, test_df = loader.load()
 
-path = kagglehub.dataset_download("dhoogla/unswnb15")
+    # Step 2: explore the training data
+    explorer = DataExplorer(train_df)
+    explorer.run()
 
-print("Path to dataset files:", path)
 
-print(os.listdir(path))
-#Lokacioni datasetave
-train_path = os.path.join(path, "UNSW_NB15_training-set.parquet")
-test_path = os.path.join(path, "UNSW_NB15_testing-set.parquet")
-
-train_df = pd.read_parquet(train_path)
-test_df = pd.read_parquet(test_path)
-
-print(train_df)
-print(test_df)
+if __name__ == "__main__":
+    main()
